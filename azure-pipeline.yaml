@@ -1,0 +1,25 @@
+# azure-pipelines-agent-test.yml
+trigger: none   # manual trigger only
+
+pool:
+  name: SelfHostedPool   # your self-hosted pool
+
+jobs:
+  - job: AgentVerification
+    displayName: Verify Self-Hosted Agent
+    steps:
+      - script: uname -a
+        displayName: OS Info
+
+      - script: whoami
+        displayName: Current User
+
+      - script: df -h
+        displayName: Disk Space
+
+      - script: |
+          echo "Agent Name: $(Agent.Name)"
+          echo "Agent OS: $(Agent.OS)"
+          echo "Pipeline: $(Build.DefinitionName)"
+          echo "Agent machine: $(Agent.MachineName)"
+        displayName: Azure DevOps Agent Variables
